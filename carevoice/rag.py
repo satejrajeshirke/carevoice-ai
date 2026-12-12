@@ -32,8 +32,11 @@ DEFAULT_CLINIC_DOCS: List[Dict[str, str]] = [
 ]
 
 
+STOPWORDS = {"what", "is", "the", "of", "are", "your", "a", "an", "in", "on", "at", "to", "for", "and", "or"}
+
+
 def _tok(text: str) -> Counter[str]:
-    return Counter(re.findall(r"[a-z0-9]+", text.lower()))
+    return Counter(t for t in re.findall(r"[a-z0-9]+", text.lower()) if t not in STOPWORDS)
 
 
 def _cos(a: Counter[str], b: Counter[str]) -> float:
