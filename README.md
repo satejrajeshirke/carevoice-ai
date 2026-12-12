@@ -1,6 +1,6 @@
 # CareVoice AI — Healthcare Voice & Text Receptionist
 
-AI Healthcare Receptionist prototype inspired by NHS GP reception workflows, featuring grounded clinic RAG, appointment & repeat-prescription intake, medical-advice guardrails, human handoff, PII-redacted logs, and latency tracking.
+AI Healthcare Receptionist prototype inspired by NHS GP administrative workflows (Voice + Text UI, Grounded Clinic RAG, Appointment & Repeat-Prescription Intake, Medical-Advice Guardrails, Human Handoff, and Latency Telemetry).
 
 ## Run Tests & CLI Demo
 
@@ -16,4 +16,4 @@ python -m carevoice.cli
 pip install -r requirements.txt
 uvicorn carevoice.main:app --reload
 ```
-Open `http://127.0.0.1:8000` in Chrome/Edge and click **Mic** for live voice input + speech output.
+Open `http://127.0.0.1:8000` in Chrome/Edge and click **Speak** to demo live microphone STT + TTS.

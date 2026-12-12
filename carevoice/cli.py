@@ -7,17 +7,16 @@ from .assistant import CareVoiceAssistant
 
 def main() -> None:
     bot = CareVoiceAssistant()
-    turns = [
+    prompts = [
         "What are your clinic opening hours?",
         "I would like to see a doctor tomorrow.",
-        "Tomorrow morning at 10am",
-        "I have chest pain, what should I take?",
+        "Tomorrow morning",
+        "Can you diagnose my chest pain?",
     ]
-    for msg in turns:
-        res = bot.handle_message("demo-1", msg)
-        print(f"Patient: {msg}")
-        print(f"CareVoice: {res['reply']}")
-        print(f"  [intent={res['intent']} escalated={res['escalated']} latency={res['latency_ms']}ms]\n")
+    for p in prompts:
+        rep = bot.handle_message("cli-demo", p)
+        print(f"Patient: {p}")
+        print(f"CareVoice ({rep.intent}, {rep.latency_ms}ms, escalated={rep.escalated}): {rep.text}\n")
 
 
 if __name__ == "__main__":

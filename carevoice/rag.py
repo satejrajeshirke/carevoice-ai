@@ -47,7 +47,7 @@ def _cos(a: Counter[str], b: Counter[str]) -> float:
 
 
 class ClinicRAG:
-    def __init__(self, docs: Optional[List[Dict[str, str]]] = None, min_score: float = 0.22) -> None:
+    def __init__(self, docs: Optional[List[Dict[str, str]]] = None, min_score: float = 0.15) -> None:
         self.docs = docs or DEFAULT_CLINIC_DOCS
         self.min_score = min_score
         self._vecs = [_tok(f"{d['title']} {d['content']}") for d in self.docs]
