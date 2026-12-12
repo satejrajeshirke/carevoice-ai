@@ -104,6 +104,7 @@ try:
             "citation": reply.citation,
             "latency_ms": reply.latency_ms,
             "recorded_request": reply.recorded_request,
+            "trace": reply.trace,
         }
 
 except ImportError:
